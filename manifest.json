@@ -6,7 +6,7 @@
   "content_scripts": [
     {
       "matches": ["https://zeta-ai.io/*", "https://frame.pingpong.ai/*"],
-      "js": ["content.js"],
+      "js": ["messages.js", "content.js"],
       "all_frames": true
     }
   ]
