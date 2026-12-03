@@ -1,0 +1,63 @@
+/* 전개 카드 버튼과 패널. 제타 스타일과 섞이지 않도록 클래스 이름 앞에 zx-를 붙였다. */
+.zx-card-button {
+  position: fixed;
+  right: 16px;
+  bottom: 96px;
+  z-index: 9999;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: #2b2b33;
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* 막힘 힌트: 버튼 주위로 보라색 빛이 퍼진다. */
+.zx-card-button.zx-hint {
+  animation: zx-glow 1.2s ease-in-out infinite;
+}
+
+@keyframes zx-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(124, 92, 255, 0.8); }
+  50% { box-shadow: 0 0 0 10px rgba(124, 92, 255, 0); }
+}
+
+.zx-card-panel {
+  position: fixed;
+  right: 16px;
+  bottom: 148px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 240px;
+}
+
+/* display: flex 가 hidden 속성을 덮어쓰지 않도록 따로 지정한다. */
+.zx-card-panel[hidden] {
+  display: none;
+}
+
+.zx-card {
+  padding: 10px 12px;
+  border: 1px solid #4a4a55;
+  border-radius: 12px;
+  background: #1f1f25;
+  color: #fff;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.zx-card:hover {
+  border-color: #7c5cff;
+}
+
+.zx-card small {
+  display: block;
+  margin-top: 4px;
+  color: #aaa;
+  font-size: 12px;
+}

@@ -17,13 +17,14 @@ function parseBubble(bubble) {
   const dialogue = [];
   const body = bubble.querySelector(SELECTOR.body);
   const paragraphs = body ? body.querySelectorAll("p") : [];
+  // "?"로 끝나는 대사가 있으면 질문으로 본다. "?!"는 감정 섞인 반문이라 제외한다.
   let isQuestion = false;
 
   // 내 메시지는 <p> 없이 .chat 안에 글자만 들어 있으므로 통째로 대사로 본다.
   if (body && paragraphs.length === 0) {
     const text = body.textContent.trim();
     if (text) dialogue.push(text);
-    if (text.includes("?")) isQuestion = true;
+    if (text.endsWith("?")) isQuestion = true;
   }
 
   for (const p of paragraphs) {
@@ -33,7 +34,7 @@ function parseBubble(bubble) {
       narration.push(text);
     } else {
       dialogue.push(text);
-      if (text.includes("?")) isQuestion = true;
+      if (text.endsWith("?")) isQuestion = true;
     }
   }
   return { role: getRole(bubble), narration, dialogue, isQuestion };
