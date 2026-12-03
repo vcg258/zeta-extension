@@ -17,27 +17,33 @@ function parseBubble(bubble) {
   const dialogue = [];
   const body = bubble.querySelector(SELECTOR.body);
   const paragraphs = body ? body.querySelectorAll("p") : [];
+  let isQuestion = false;
 
   // 내 메시지는 <p> 없이 .chat 안에 글자만 들어 있으므로 통째로 대사로 본다.
   if (body && paragraphs.length === 0) {
     const text = body.textContent.trim();
     if (text) dialogue.push(text);
+    if (text.includes("?")) isQuestion = true;
   }
 
   for (const p of paragraphs) {
     const text = p.textContent.trim();
     if (!text) continue;
-    if (p.querySelector("em")) narration.push(text);
-    else dialogue.push(text);
+    if (p.querySelector("em")) {
+      narration.push(text);
+    } else {
+      dialogue.push(text);
+      if (text.includes("?")) isQuestion = true;
+    }
   }
-  return { role: getRole(bubble), narration, dialogue };
+  return { role: getRole(bubble), narration, dialogue, isQuestion };
 }
 
 // self-start / self-end 는 Tailwind 정렬 클래스라 바뀔 수 있다.
 function getRole(bubble) {
   if (bubble.classList.contains("self-end")) return "user";
   if (bubble.classList.contains("self-start")) return "character";
-  return "unknown"; // 정체 미확인 메시지 (서술 블록으로 추정)
+  return "narrator"; // 정체 미확인 메시지 (서술 블록으로 추정)
 }
 
 // 새 메시지가 도착했을 때만 callback(메시지 배열)을 호출한다.
