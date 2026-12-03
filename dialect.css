@@ -1,0 +1,51 @@
+/* 사투리 보정 제안 칩. 입력창 바로 위, 전개 카드 버튼 왼쪽에 한 줄로 놓는다.
+   색은 cards.css의 :root 변수(--zx-*)를 함께 쓴다. */
+.zx-dialect-bar {
+  position: fixed;
+  left: 16px;
+  right: 72px; /* 오른쪽의 전개 카드 버튼 자리를 비운다 */
+  bottom: 96px;
+  z-index: 9999;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font: inherit;
+  word-break: keep-all;
+}
+
+.zx-dialect-bar[hidden] {
+  display: none;
+}
+
+.zx-dialect-label {
+  margin-right: 2px;
+  color: var(--zx-narration);
+  font-size: 12px;
+}
+
+.zx-dialect-chip {
+  padding: 6px 12px;
+  border: 1px solid var(--zx-line);
+  border-radius: 999px;
+  background: var(--zx-surface);
+  color: var(--zx-text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.zx-dialect-chip:hover {
+  background: var(--zx-surface-hover);
+}
+
+/* "→ 치워라" 부분은 흐리게 */
+.zx-dialect-chip span {
+  margin-left: 6px;
+  color: var(--zx-narration);
+}
+
+.zx-dialect-chip:focus-visible {
+  outline: 2px solid var(--zx-accent);
+  outline-offset: 2px;
+}

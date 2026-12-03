@@ -6,8 +6,8 @@
   "content_scripts": [
     {
       "matches": ["https://zeta-ai.io/*", "https://frame.pingpong.ai/*"],
-      "js": ["messages.js", "stall.js", "cards.js", "content.js"],
-      "css": ["cards.css"],
+      "js": ["messages.js", "stall.js", "cards.js", "dialect-data.js", "dialect.js", "content.js"],
+      "css": ["cards.css", "dialect.css"],
       "all_frames": true
     }
   ]
