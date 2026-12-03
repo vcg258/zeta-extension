@@ -3,6 +3,7 @@
 const SELECTOR = {
   bubble: ".message-context-menu-trigger", // 메시지 하나
   body: ".chat",                           // 메시지 본문
+  input: 'textarea[name="message"]',       // 메시지 입력창
 };
 
 // 화면에 있는 모든 메시지를 [{ role, narration, dialogue }] 배열로 돌려준다.
@@ -86,4 +87,16 @@ function findScroller() {
     el = el.parentElement;
   }
   return el;
+}
+
+// 입력창 내용을 text로 바꾼다. 전송은 유저가 직접 한다. (전개 카드, 사투리 보정에서 함께 쓴다)
+// React 같은 프레임워크가 관리하는 입력창은 input.value = text 만으로는 화면 상태가 갱신되지 않는다.
+// 그래서 브라우저 원래의 value setter로 값을 넣고, input 이벤트를 보내서 "사람이 입력했다"고 알린다.
+function fillInput(text) {
+  const input = document.querySelector(SELECTOR.input);
+  if (!input) return;
+  const setValue = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set;
+  setValue.call(input, text);
+  input.dispatchEvent(new Event("input", { bubbles: true }));
+  input.focus();
 }
